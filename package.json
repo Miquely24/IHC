@@ -1,0 +1,12 @@
+{
+  "name": "otaku-gacha",
+  "version": "1.0.0",
+  "description": "Tienda web otaku con registro verificado, regla de género para cosplay, carrito, pasarela de pago, asistente IA, voz y 3D",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "reset-db": "node -e \"require('fs').rmSync('data',{recursive:true,force:true})\""
+  },
+  "engines": { "node": ">=22.13" },
+  "license": "MIT"
+}

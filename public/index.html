@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otaku Gacha · Tienda otaku</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="/">ガチャ Otaku Gacha</a>
+  <nav>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#asistente">Asistente IA</a>
+    <a href="#" id="ordersBtn" hidden>Mis pedidos</a>
+    <a href="/admin.html" id="adminLink" hidden>Admin</a>
+    <a href="#" id="cartBtn">Carrito<span class="badge" id="count">0</span></a>
+    <a href="#" id="accBtn">Ingresar</a>
+  </nav>
+  <span class="who" id="who"></span>
+</div></header>
+
+<section class="band tone"><div class="wrap hero">
+  <div>
+    <span class="boom">¡NUEVA TEMPORADA!</span>
+    <h1>Cosplay, figuras y manga para tu lado otaku</h1>
+    <p>Crea tu cuenta verificada, arma tu carrito y paga con tarjeta o Yape. Neko-chan, nuestra asistente IA, te ayuda por texto o por voz.</p>
+    <div class="row" style="justify-content:flex-start"><a href="#catalogo" class="btn red">Ver catálogo</a><button class="btn yel" id="heroReg">Crear cuenta</button></div>
+  </div>
+  <div><div class="stage tone" id="stage"><div class="cube" id="cube"></div></div><p class="hint">Arrastra la cápsula 3D · toca una cara para filtrar el catálogo</p></div>
+</div></section>
+
+<section class="band" id="catalogo"><div class="wrap">
+  <h2>Catálogo</h2>
+  <div class="filters" id="filters"></div>
+  <div class="search"><input id="q" type="search" placeholder="Buscar: kimono, katana, figura, peluca..." aria-label="Buscar productos"><button class="btn" id="micSearch" aria-label="Buscar por voz">🎙 Voz</button></div>
+  <div class="grid" id="grid"><div class="empty">Cargando productos...</div></div>
+  <p class="note">Fotos de productos: Pexels (licencia libre).</p>
+</div></section>
+
+<section class="band tone" id="asistente"><div class="wrap chat">
+  <div>
+    <h2>Asistente IA Neko-chan</h2>
+    <p>Consulta el inventario en tiempo real. Prueba: “recomiéndame una figura”, “¿qué es lo más barato?”, “agrega la katana”, “¿qué talla uso?”.</p>
+    <label class="check"><input type="checkbox" id="speak" checked> Leer respuestas en voz alta</label>
+  </div>
+  <div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <form class="chatin" id="chatForm"><input id="chatIn" placeholder="Escribe tu mensaje..." aria-label="Mensaje" autocomplete="off"><button class="btn" type="button" id="micChat" aria-label="Hablar">🎙</button><button class="btn red">Enviar</button></form>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><div class="logo" style="color:var(--yel)">Otaku Gacha</div><p>Lima, Perú · Envíos a todo el país</p></div>
+  <p>Fotos: <a href="https://www.pexels.com" rel="noopener">Pexels</a></p>
+</div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito">
+  <div class="dhead"><h3>Tu carrito</h3><button class="btn sm" data-close-cart>Cerrar</button></div>
+  <div class="items" id="items"></div>
+  <div class="dfoot">
+    <div class="row"><span>Subtotal</span><span id="subtotal">S/ 0.00</span></div>
+    <div class="row"><span>Envío</span><span id="envio">S/ 0.00</span></div>
+    <div class="row"><b>Total</b><span class="price" id="total">S/ 0.00</span></div>
+    <p class="err" id="cartErr"></p>
+    <button class="btn red" id="toPay">Ir a pagar</button>
+  </div>
+</aside>
+
+<!-- Detalle de producto -->
+<div class="modal" id="mProd"><div class="box wide"><div id="prodBody"></div><button class="btn" style="margin-top:14px;width:100%" data-close>Cerrar</button></div></div>
+
+<!-- Login / Registro / Verificación -->
+<div class="modal" id="mAuth"><div class="box">
+  <div class="tabs"><button class="btn" id="tLogin">Ingresar</button><button class="btn" id="tReg">Registrarse</button></div>
+  <form id="fLogin">
+    <h2>Ingresar</h2>
+    <label>Correo<input type="email" name="email" required autocomplete="email"></label>
+    <label>Contraseña<input type="password" name="password" required autocomplete="current-password"></label>
+    <p class="err"></p>
+    <button class="btn red">Entrar</button>
+  </form>
+  <form id="fReg" hidden>
+    <h2>Crear cuenta</h2>
+    <label>Nombre completo<input name="nombre" required autocomplete="name"></label>
+    <label>Correo<input type="email" name="email" required autocomplete="email"></label>
+    <label>Contraseña (mín. 8, con letras y números)<input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+    <div class="two"><label>Fecha de nacimiento<input type="date" name="fecha_nacimiento" required></label><label>DNI<input name="dni" inputmode="numeric" pattern="\d{8}" maxlength="8" required></label></div>
+    <label>Género<select name="genero" required><option value="">Selecciona...</option><option value="mujer">Mujer</option><option value="hombre">Hombre</option></select></label>
+    <label class="check"><input type="checkbox" name="acepta" required> Declaro que mis datos son verdaderos. El género registrado define qué categorías de cosplay puedo comprar.</label>
+    <p class="err"></p>
+    <button class="btn red">Continuar a verificación</button>
+  </form>
+  <form id="fVer" hidden>
+    <h2>Verifica tu correo</h2>
+    <p>Enviamos un código de 6 dígitos a <b id="vMail"></b>. Vence en 15 minutos.</p>
+    <p id="vDemo" hidden class="note">Modo demo: <span class="code" id="vCode"></span></p>
+    <label>Código<input name="codigo" inputmode="numeric" maxlength="6" required autocomplete="one-time-code"></label>
+    <p class="err"></p>
+    <button class="btn red">Verificar cuenta</button>
+    <button class="btn" type="button" id="resend">Reenviar código</button>
+  </form>
+  <button class="btn" style="margin-top:14px;width:100%" data-close>Cancelar</button>
+</div></div>
+
+<!-- Pasarela de pago -->
+<div class="modal" id="mPay"><div class="box">
+  <h2>Pasarela de pago</h2>
+  <div id="payForm">
+    <p>Total a pagar: <b class="price" id="payTotal"></b></p>
+    <label style="margin-bottom:12px">Dirección de envío<input id="dir" placeholder="Av. Arequipa 123, Miraflores, Lima" autocomplete="street-address"></label>
+    <div class="tabs"><button class="btn yel" id="pCard">Tarjeta</button><button class="btn" id="pYape">Yape</button></div>
+    <form id="fCard">
+      <label>Titular<input name="titular" required autocomplete="cc-name"></label>
+      <label>Número de tarjeta<input name="numero" inputmode="numeric" placeholder="4242 4242 4242 4242" required autocomplete="cc-number"></label>
+      <div class="two"><label>Vence (MM/AA)<input name="vence" placeholder="12/28" required autocomplete="cc-exp"></label><label>CVV<input name="cvv" inputmode="numeric" maxlength="4" required autocomplete="cc-csc"></label></div>
+      <p class="note">Modo prueba: 4242 4242 4242 4242 se aprueba; 4000 0000 0000 0002 se rechaza.</p>
+      <p class="err"></p>
+      <button class="btn red">Pagar</button>
+    </form>
+    <form id="fYape" hidden>
+      <label>Celular Yape<input name="celular" inputmode="numeric" maxlength="9" placeholder="9XXXXXXXX" required></label>
+      <label>Código de aprobación<input name="codigo" inputmode="numeric" maxlength="6" required></label>
+      <p class="note">Modo prueba: cualquier código de 6 dígitos menos 000000.</p>
+      <p class="err"></p>
+      <button class="btn red">Pagar con Yape</button>
+    </form>
+  </div>
+  <div id="payOk" hidden><h3 class="ok">¡Pago aprobado!</h3><p id="okTxt"></p></div>
+  <button class="btn" style="margin-top:14px;width:100%" data-close>Cerrar</button>
+</div></div>
+
+<!-- Mis pedidos -->
+<div class="modal" id="mOrders"><div class="box wide"><h2>Mis pedidos</h2><div id="ordersBody"></div><button class="btn" style="margin-top:14px;width:100%" data-close>Cerrar</button></div></div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>
